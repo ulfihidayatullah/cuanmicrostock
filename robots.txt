@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cuanmicrostock.id/sitemap.xml
