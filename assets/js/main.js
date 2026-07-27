@@ -51,6 +51,28 @@
     }
   }
 
+  function initTestimonialSlider() {
+    var slider = document.querySelector('.testimonial-slider');
+    var previous = document.querySelector('.testimonial-prev');
+    var next = document.querySelector('.testimonial-next');
+    if (!slider || !previous || !next) return;
+
+    function distance() {
+      var item = slider.querySelector('.slide-item');
+      if (!item) return 286;
+      var style = window.getComputedStyle(slider);
+      var gap = parseFloat(style.columnGap || style.gap || '16') || 16;
+      return item.getBoundingClientRect().width + gap;
+    }
+
+    previous.addEventListener('click', function () {
+      slider.scrollBy({ left: -distance(), behavior: 'smooth' });
+    });
+    next.addEventListener('click', function () {
+      slider.scrollBy({ left: distance(), behavior: 'smooth' });
+    });
+  }
+
   function initTestimonialModal() {
     var modal = document.querySelector('#image-modal');
     if (!modal) return;
@@ -104,10 +126,71 @@
     }
   }
 
+
+  function initRelatedCarousels() {
+    var sections = document.querySelectorAll('section');
+    for (var i = 0; i < sections.length; i++) {
+      var label = sections[i].querySelector('.eyebrow');
+      if (!label || label.textContent.trim().toLowerCase() !== 'alternatif terkait') continue;
+
+      var track = sections[i].querySelector('.product-grid');
+      if (!track) continue;
+
+      sections[i].classList.add('related-carousel-section');
+      track.classList.add('related-carousel');
+      track.setAttribute('tabindex', '0');
+      track.setAttribute('aria-label', 'Alternatif produk terkait');
+
+      var controls = document.createElement('div');
+      controls.className = 'related-carousel-controls';
+
+      var previous = document.createElement('button');
+      previous.type = 'button';
+      previous.className = 'related-carousel-btn';
+      previous.setAttribute('aria-label', 'Produk sebelumnya');
+      previous.innerHTML = '&#8592;';
+
+      var next = document.createElement('button');
+      next.type = 'button';
+      next.className = 'related-carousel-btn';
+      next.setAttribute('aria-label', 'Produk berikutnya');
+      next.innerHTML = '&#8594;';
+
+      controls.appendChild(previous);
+      controls.appendChild(next);
+      sections[i].appendChild(controls);
+
+      (function (carousel, prevButton, nextButton) {
+        function distance() {
+          var card = carousel.querySelector('.product-card');
+          return card ? card.getBoundingClientRect().width + 17 : 292;
+        }
+        prevButton.addEventListener('click', function () {
+          carousel.scrollBy({ left: -distance(), behavior: 'smooth' });
+        });
+        nextButton.addEventListener('click', function () {
+          carousel.scrollBy({ left: distance(), behavior: 'smooth' });
+        });
+      })(track, previous, next);
+    }
+  }
+
+  function setActiveNavigation() {
+    var path = window.location.pathname.split('/').pop() || 'index.html';
+    var links = document.querySelectorAll('.nav-links a[href]');
+    for (var i = 0; i < links.length; i++) {
+      var href = links[i].getAttribute('href').split('#')[0].split('/').pop() || 'index.html';
+      if (href === path && !links[i].classList.contains('btn')) links[i].classList.add('active');
+    }
+  }
+
   function init() {
     initNavigation();
     initFilters();
     initTestimonialModal();
+    initTestimonialSlider();
+    initRelatedCarousels();
+    setActiveNavigation();
     applyAffiliateLinks();
   }
 

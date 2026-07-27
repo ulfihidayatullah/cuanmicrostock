@@ -16,3 +16,9 @@ File ada di `assets/images/testimonials/`. Testimoni ditampilkan sebagai screens
 
 ## Catatan
 Ringkasan produk diparafrase dari halaman resmi Asisten Eko pada 26 Juli 2026. Karena harga, fitur, bonus dan kompatibilitas dapat berubah, website sengaja tidak mengunci harga pada kartu produk.
+
+## Pembaruan tampilan
+- Beranda disusun ulang mengikuti alur landing page referensi: profil, kredensial, contributor, testimoni, pengantar microstock, manfaat, dan roadmap produk per fase.
+- Halaman `produk.html` menggunakan struktur roadmap fase yang sama agar pilihan produk lebih mudah dipahami.
+- Bagian **Alternatif terkait** pada seluruh halaman detail produk otomatis berubah menjadi carousel horizontal dengan tombol navigasi dan dukungan swipe di perangkat mobile.
+- Foto profil dan badge lisensi disimpan lokal di `assets/images/` agar halaman tetap cepat dan tidak bergantung pada hotlink.
